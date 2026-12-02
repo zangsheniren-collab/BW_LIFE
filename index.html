@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101319">
+  <meta name="description" content="ONE LIFE — 血の時代を生きる。偶然に生まれ、人生を自動で歩み、大きな決断にだけ向き合う人生シミュレーション。">
+  <title>ONE LIFE — 血の時代を生きる</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient-grain" aria-hidden="true"></div>
+  <main id="app" class="app-shell">
+    <section id="title-screen" class="screen title-screen">
+      <div class="title-topline"><span>WORLD / BLOOD AGE</span><span>VERSION 1.0.0 — BLOODWORLD SURVIVAL SIMULATION</span></div>
+      <div class="title-orbit orbit-one"></div><div class="title-orbit orbit-two"></div>
+      <div class="title-content">
+        <div class="title-symbol" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+        <div class="eyebrow">A LIFE IN THE BLOODWORLD</div>
+        <h1>ONE LIFE</h1>
+        <p class="title-jp">血の時代を生きる</p>
+        <p class="title-lead">あなたは、どこかで生まれる。<br>知らない誰かと出会い、知らない未来へ進んでいく。</p>
+        <div class="title-facts">
+          <div><b>3:00</b><span>1年の長さ / 1倍速</span></div>
+          <div><b>1—50×</b><span>自由な進行速度</span></div>
+          <div><b>4 CHOICES</b><span>人生の節目で決断</span></div>
+        </div>
+        <div class="title-actions">
+          <button id="start-life" class="btn btn-primary btn-large">ランダムに生まれる <span>→</span></button>
+          <button id="continue-life" class="btn btn-quiet">続きから</button>
+          <button id="open-life-shop" class="btn btn-quiet">人生ショップ</button>
+          <button id="open-intro" class="text-button">この世界と遊び方</button>
+        </div>
+        <div class="title-meta-points"><span>現在の人生ポイント</span><b id="title-points">0 pt</b></div>
+        <p class="title-note">出生・日常・出会いは偶然に。大きな転機だけ、あなたが選ぶ。</p>
+      </div>
+      <div class="title-side-note"><span class="vertical-line"></span><p>3000.06.06<br>人類は「血の飢え」を知った。</p></div>
+      <div class="title-bottom"><span>祈京 — 緋川 — 漆花</span><span>ONE LIFE / ONE HUMAN STORY</span></div>
+    </section>
+
+    <section id="game-screen" class="screen game-screen hidden">
+      <header class="game-header">
+        <div class="brand-mini"><span class="brand-mark">◈</span><span>ONE LIFE</span><small>血の時代</small></div>
+        <div class="header-center"><strong id="hud-date">3015年 6月 6日</strong><span id="hud-age">0歳</span></div>
+        <button id="open-game-menu" class="icon-button" aria-label="メニュー">⋯</button>
+      </header>
+      <div id="status-ribbon" class="status-ribbon">
+        <span><small>RANK</small><b id="hud-rank">スレイブ</b></span>
+        <span><small>LOCATION</small><b id="hud-place">祈京</b></span>
+        <span><small>LIFE STAGE</small><b id="hud-stage">幼少期</b></span>
+        <span><small>MAGIC STATE</small><b id="hud-magic-state">安定</b></span>
+        <span id="hud-alert" class="hud-alert hidden"><small>WARNING</small><b>⚠ 危険信号</b></span>
+      </div>
+
+      <main class="main-content">
+        <section id="view-life" class="view active-view">
+          <article class="life-hero" id="life-hero">
+            <div class="hero-scrim"></div>
+            <div class="hero-top"><span id="hero-place">祈京 / 旧中央街</span><span id="hero-weather">薄曇り</span></div>
+            <div class="hero-main">
+              <span class="section-kicker">YOUR LIFE IS MOVING</span>
+              <h2 id="hero-title">ひとつの命が生まれた。</h2>
+              <p id="hero-text">この世界のどこかで、あなたの人生が始まった。</p>
+            </div>
+            <div class="hero-bottom"><span id="hero-family">家族のもとで暮らしている</span><span id="hero-status">LIFE CONTINUES</span></div>
+          </article>
+
+          <section class="time-console panel-card">
+            <div class="console-topline"><div><span class="section-kicker">TIME FLOW</span><h3>人生の進行</h3></div><div class="year-rate"><b id="rate-label">1倍速</b><small id="rate-description">3分で1年</small></div></div>
+            <div class="year-progress-wrap"><div class="year-progress-track"><i id="year-progress-bar"></i></div><div class="year-progress-label"><span id="year-progress-text">次の誕生日まで</span><b id="year-progress-percent">0%</b></div></div>
+            <div class="time-controls">
+              <button id="pause-toggle" class="btn btn-primary pause-button"><span id="pause-icon">Ⅱ</span><span id="pause-label">一時停止</span></button>
+              <div class="speed-control">
+                <div class="speed-heading"><label for="speed-slider">進行速度</label><strong><span id="speed-value">1</span>×</strong></div>
+                <input id="speed-slider" type="range" min="1" max="50" step="1" value="1">
+                <div class="speed-presets"><button data-speed="1" class="speed-chip selected">1×</button><button data-speed="2" class="speed-chip">2×</button><button data-speed="5" class="speed-chip">5×</button><button data-speed="10" class="speed-chip">10×</button><button data-speed="20" class="speed-chip">20×</button><button data-speed="30" class="speed-chip">30×</button><button data-speed="40" class="speed-chip">40×</button><button data-speed="50" class="speed-chip">50×</button></div>
+              </div>
+              <button id="sound-toggle" class="sound-button" aria-label="効果音を切り替える"><span id="sound-icon">♫</span><small id="sound-label">音 ON</small></button>
+            </div>
+            <div class="time-extra-row"><button id="auto-choice-toggle" class="auto-choice-toggle" type="button"><span id="auto-choice-label">自動選択 OFF</span></button><span class="life-point-pill">人生ポイント <b id="life-points-current">0 pt</b></span></div>
+            <p id="year-live-note" class="year-live-note">年齢と出自に応じて選択イベントが発生。捨て子は幼少期から厳しい選択と生存危機に直面する。</p>
+            <p class="time-footnote">1倍速：現実の180秒でゲーム内1年。イベントの選択中は自動進行が止まる。</p>
+          </section>
+
+          <section class="vitals-grid" aria-label="現在の状態">
+            <article class="vital-card magic-vital"><div class="vital-heading"><span>MAGIC / 魔力</span><b id="magic-value">78%</b></div><div class="vital-meter"><i id="magic-meter"></i></div><small id="magic-note">生命維持は安定している</small></article>
+            <article class="vital-card health-vital"><div class="vital-heading"><span>HEALTH / 健康</span><b id="health-value">96%</b></div><div class="vital-meter"><i id="health-meter"></i></div><small id="health-note">体調は良好</small></article>
+            <article class="vital-card mood-vital"><div class="vital-heading"><span>MOOD / 精神</span><b id="mood-value">70%</b></div><div class="vital-meter"><i id="mood-meter"></i></div><small id="mood-note">穏やかに過ごしている</small></article>
+            <article class="vital-card supply-vital"><div class="vital-heading"><span>SUPPLY / 供給環境</span><b id="supply-value">72%</b></div><div class="vital-meter"><i id="supply-meter"></i></div><small id="supply-note">周囲の支援に恵まれている</small></article>
+          </section>
+
+          <div class="life-columns">
+            <section class="panel-card timeline-panel">
+              <div class="panel-title-row"><div><span class="section-kicker">LIFE CHRONICLE</span><h3>人生の歩み <small class="timeline-hint">見出しを押すと詳細を表示</small></h3></div><span class="live-tag"><i></i> LIVE</span></div>
+              <div id="life-feed" class="life-feed"></div>
+              <button id="show-more-log" class="subtle-button">過去の記録をさらに表示 ↓</button>
+            </section>
+            <aside class="life-aside">
+              <details class="panel-card compact-disclosure family-panel"><summary><span class="section-kicker">YOUR ORIGIN</span><b>家族と生まれ</b><span class="disclosure-mark">＋</span></summary><div id="family-summary"></div></details>
+              <details class="panel-card compact-disclosure people-panel"><summary><span class="section-kicker">PEOPLE YOU MET</span><b>街で出会った人</b><span class="disclosure-mark">＋</span></summary><div id="people-summary"></div></details>
+              <details class="panel-card compact-disclosure world-panel"><summary><span class="section-kicker">BLOODWORLD NOW</span><b>世界の様子</b><span class="disclosure-mark">＋</span></summary><div id="world-summary"></div></details>
+              <section class="panel-card small-info-panel"><div class="chatter-heading"><div><span class="section-kicker">A SMALL MOMENT</span><h3>街のひとこと</h3></div><button id="another-chatter" class="text-link">別の話 ↗</button></div><p id="ambient-chatter">誰かが、今日の天気について話している。</p></section>
+            </aside>
+          </div>
+        </section>
+
+        <section id="view-character" class="view">
+          <div class="view-heading"><span class="section-kicker">PERSONAL RECORD</span><h2>人物カルテ</h2><p>身体・魔力・体質・家族・能力の記録。能力は強度だけでなく、制約や習熟も含めて評価される。</p></div>
+          <div id="character-overview" class="character-overview"></div>
+          <div class="profile-columns"><section class="panel-card"><span class="section-kicker">FAMILY & CONNECTIONS</span><h3>家族・縁</h3><div id="family-detail"></div></section><section class="panel-card"><span class="section-kicker">PERSONALITY</span><h3>性格・資質</h3><div id="trait-list" class="trait-list"></div></section></div>
+          <section class="panel-card connection-panel"><span class="section-kicker">LIFE ENCOUNTERS</span><h3>出会った人々</h3><p class="muted">知り合いもそれぞれの街で生活を続ける。移動や年月によって、近況が変わることがある。</p><div id="people-detail" class="connection-list"></div></section>
+          <section class="ability-section"><div class="section-kicker">PERSONAL ABILITIES</div><h3>目覚めた能力</h3><p class="muted">能力は人生の中で目覚め、使用経験や訓練環境によって成長する。</p><div id="owned-abilities" class="owned-abilities"></div></section>
+          <section class="ability-section ability-library"><div class="section-kicker">COMPLETE ABILITY CODEX</div><h3>能力図鑑 — 全300種</h3><div class="ability-tools"><input id="ability-search" type="search" placeholder="能力名・説明・制約で検索"><select id="ability-filter"><option value="all">全系統</option><option value="body">身体強化</option><option value="matter">物質操作</option><option value="energy">エネルギー</option><option value="mind">精神干渉</option><option value="sense">感覚系</option><option value="space">空間干渉</option><option value="special">特殊系</option></select></div><p id="ability-count" class="muted"></p><div id="ability-catalog" class="ability-catalog"></div><button id="ability-more" class="subtle-button">さらに20種表示</button></section>
+        </section>
+
+        <section id="view-records" class="view">
+          <div class="view-heading"><span class="section-kicker">THE STORY REMAINS</span><h2>記録・世界資料</h2><p>人生で起きたこと、出会った人々、まだ知らない街の記録を残す。</p></div>
+          <div class="record-tools"><button id="save-now" class="btn btn-primary">今すぐ保存</button><button id="export-save" class="btn">データを書き出す</button><button id="end-life" class="btn btn-quiet">この人生を記録して終了</button></div>
+          <section class="panel-card record-panel"><div class="panel-title-row"><div><span class="section-kicker">PERSONAL HISTORY</span><h3>今回の人生</h3></div><span id="record-count" class="tiny-tag">0件</span></div><div id="record-list" class="record-list"></div></section>
+          <section class="panel-card archive-panel"><div class="panel-title-row"><div><span class="section-kicker">CITY ARCHIVE</span><h3>街に残された資料</h3></div><span class="tiny-tag">5,200 RECORDS</span></div><div class="archive-tools"><input id="archive-search" type="search" placeholder="資料名・本文・都市で検索"><select id="archive-city"><option value="all">全都市</option><option value="kikyo">祈京</option><option value="hikawa">緋川</option><option value="shikka">漆花</option></select></div><div id="archive-results" class="archive-results"></div><button id="archive-more" class="subtle-button">さらに資料を表示</button></section>
+          <section class="panel-card database-panel"><span class="section-kicker">WORLD DATABASE</span><h3>この世界の記録量</h3><div id="database-stats" class="database-stats"></div></section>
+        </section>
+      </main>
+      <nav class="bottom-nav" aria-label="メインメニュー"><button class="nav-item active" data-view="life"><span>◷</span><small>人生</small></button><button class="nav-item" data-view="character"><span>◈</span><small>カルテ</small></button><button class="nav-item" data-view="records"><span>▤</span><small>記録</small></button></nav>
+    </section>
+
+    <section id="end-screen" class="screen end-screen hidden"><div class="end-symbol">◈</div><span class="section-kicker">ONE LIFE / RECORDED</span><h2 id="end-title">人生の記録</h2><p id="end-summary"></p><div id="end-stats" class="end-stats"></div><div class="end-quote" id="end-quote"></div><div class="end-actions"><button id="end-new-life" class="btn btn-primary btn-large">新しい人生を始める →</button><button id="end-title-return" class="btn btn-quiet">タイトルへ戻る</button></div></section>
+  </main>
+
+  <div id="modal-layer" class="modal-layer hidden" aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-card" id="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button id="modal-close" class="modal-close" aria-label="閉じる">×</button><div id="modal-content"></div></div>
+  </div>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <div id="cinematic-fx" class="cinematic-fx hidden" aria-hidden="true">
+    <div class="fx-scanlines"></div><div class="fx-noise"></div><div class="fx-glitch-band"></div>
+    <div class="fx-corner fx-corner-a"></div><div class="fx-corner fx-corner-b"></div>
+    <div class="fx-topline"><span id="fx-code">WORLD SIGNAL / 00</span><span id="fx-level">ANOMALY DETECTED</span></div>
+    <div class="fx-center"><small id="fx-alert">CAUTION — UNUSUAL PRESENCE</small><h2 id="fx-title">世界に異常を検知</h2><p id="fx-subtitle">記録されていない変化が発生した。</p><div class="fx-signal-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+    <div class="fx-bottomline"><span>ONE LIFE / BLOODWORLD</span><span id="fx-coordinate">祈京・緋川・漆花 / WORLD WATCH</span></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="world_expansion.js"></script>
+  <script src="event_expansion.js"></script>
+  <script src="ability_details.js"></script>
+  <script src="age_events.js"></script>
+  <script src="bloodworld_hardship.js"></script>
+  <script src="life_choice_events.js"></script>
+  <script src="life_sim.js"></script>
+</body>
+</html>
